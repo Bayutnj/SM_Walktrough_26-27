@@ -15,12 +15,23 @@ apply plugin: 'com.android.application'
 // Include common definitions from above.
 apply from: '../build.common.gradle'
 apply from: '../build.dependencies.gradle'
+apply plugin: 'kotlin-android'
 
 android {
     namespace = 'org.firstinspires.ftc.teamcode'
 
     packagingOptions {
         jniLibs.useLegacyPackaging true
+    }
+
+    // macOS on external/network volumes creates "._*" Apple Double files.
+    // Ignore them during compilation so they don't trigger duplicate-class errors.
+    sourceSets {
+        main {
+            java {
+                exclude '**/._*'
+            }
+        }
     }
 }
 

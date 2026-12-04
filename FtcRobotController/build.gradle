@@ -24,6 +24,27 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    // Ignore macOS Apple Double ("._*") metadata files created on external/network volumes
+    // so they don't break Android resource parsing.
+    aaptOptions {
+        ignoreAssetsPattern "._*"
+    }
+
+    // Delete any "._*" Apple Double files that macOS creates on the external volume
+    // during resource merging/packaging, before the resource parser sees them.
+    afterEvaluate {
+        def parseTask = tasks.findByPath(':FtcRobotController:parseDebugLocalResources')
+        if (parseTask != null) {
+            parseTask.doFirst {
+                delete fileTree(dir: "$buildDir/intermediates/packaged_res/debug/packageDebugResources", include: '**/._*')
+            }
+        }
+        tasks.withType(com.android.build.gradle.tasks.MergeResources).configureEach {
+            doFirst {
+                delete fileTree(dir: "$buildDir/intermediates", include: '**/._*')
+            }
+        }
+    }
     namespace = 'com.qualcomm.ftcrobotcontroller'
 }
 
