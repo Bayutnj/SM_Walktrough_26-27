@@ -1,5 +1,6 @@
 repositories {
     maven { url = 'https://maven.brott.dev/' }
+    maven { url 'https://jitpack.io' }
     mavenCentral()
     google() // Needed for androidx
 }
@@ -16,5 +17,6 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.2.0'
 
     implementation 'com.acmerobotics.dashboard:dashboard:0.6.0'
+    implementation 'com.github.StateFactory-Dev:StateFactory:0.3.9'
 }
 

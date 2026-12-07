@@ -27,11 +27,10 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
 
        if (gamepad.dpad_up) {
            currentState = driveState.DTP
-           DriveToPoint.DriveToPoint(hardware.pinpoint.position, targetPosition, 2.0)
+           DriveToPoint.DriveToPoint(getPosition(), targetPosition, 2.0)
            hardware.leftMotor.power = DriveToPoint.leftPower
            hardware.rightMotor.power = DriveToPoint.rightPower
 
-           if (gamepad.dpad_down) {  DriveToPoint.stop()  }
        } else {
            if (currentState.equals(driveState.DTP)) DriveToPoint.stop()
            currentState = driveState.MANUAL
@@ -56,5 +55,15 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
         xVel = hardware.pinpoint.getVelX(DistanceUnit.INCH)
         yVel = hardware.pinpoint.getVelY(DistanceUnit.INCH)
         headingVel = hardware.pinpoint.getHeadingVelocity(UnnormalizedAngleUnit.RADIANS)
+    }
+
+    fun getPosition() = Pose2D(DistanceUnit.INCH, currentX, currentY, AngleUnit.RADIANS, currentHeading)
+
+    fun autoToPoint(targetPose: Pose2D, holdTime: Double): Boolean {
+        updateOdo()
+        val done = DriveToPoint.DriveToPoint(getPosition(), targetPose, holdTime)
+        hardware.leftMotor.power = DriveToPoint.leftPower
+        hardware.rightMotor.power = DriveToPoint.rightPower
+        return done
     }
 }
