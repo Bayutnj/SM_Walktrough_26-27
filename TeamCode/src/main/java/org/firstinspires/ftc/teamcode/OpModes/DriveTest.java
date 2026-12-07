@@ -16,10 +16,15 @@ public class DriveTest extends OpMode {
     public void init() {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         drive = new Drive(hardwareMap, gamepad1);
-        drive.getHardware().setPose(Hardware.startPose);
 
         telemetry.addLine("INITIALIZE | DPAD-UP = DPD | DPAD-DOWN = STOP DPD");
         telemetry.update();
+    }
+
+    @Override
+    public void init_loop() {
+        drive.getHardware().setPose(Hardware.startPose);
+
     }
 
     @Override

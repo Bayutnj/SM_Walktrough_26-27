@@ -10,7 +10,9 @@ import org.firstinspires.ftc.teamcode.Control.VoltageCompensation
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
+import kotlin.math.cos
 import kotlin.math.hypot
+import kotlin.math.max
 
 @Config
 class DriveToPoint {
@@ -93,7 +95,7 @@ class DriveToPoint {
         var turncmd: Double
         if (!arrived) {
             derror = wrap(atan2(dY,dX) - h) // wrap the angle of (dy-dx)-h to get robot face dir
-            fwdcmd = drivePID.calculate(dist, derror)
+            fwdcmd = drivePID.calculate(dist, 0.0) * max(0.0, cos(derror))  // maju makin pelan kalau dekat, & gak maju kalau belum menghadap target
             turncmd = headingPID.calculate(derror, 0.0) // heading Correction driveerror
             holding = false
             drivePhase = DriveState.ON_THE_WAY
