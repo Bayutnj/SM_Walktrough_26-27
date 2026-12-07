@@ -20,7 +20,7 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
     private var headingVel: Double = 0.0
 
     fun update() {
-        
+
         movement()
 
         updateOdo()

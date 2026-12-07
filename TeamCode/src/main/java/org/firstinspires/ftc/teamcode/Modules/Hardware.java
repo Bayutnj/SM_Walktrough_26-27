@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -15,6 +16,9 @@ public class Hardware {
     public DcMotorEx leftMotor;
     public DcMotorEx rightMotor;
     public GoBildaPinpointDriver pinpoint;
+    public DcMotorEx underShooter;
+    public static boolean useVoltageCompensate = true;
+    public static VoltageSensor voltageSensor;
 
     private Pose2D startPose = new Pose2D(DistanceUnit.INCH, 0,0 , AngleUnit.RADIANS, 0);
 
@@ -36,6 +40,14 @@ public class Hardware {
         pinpoint.setOffsets(0,0, DistanceUnit.MM);
         pinpoint.resetPosAndIMU();
         pinpoint.setPosition(startPose);
+
+        underShooter = this.map.get(DcMotorEx.class, "undShot");
+        underShooter.setDirection(DcMotorSimple.Direction.FORWARD);
+        underShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        underShooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        underShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        voltageSensor = map.voltageSensor.iterator().next();
     }
 
     public void setPose(Pose2D pose) { this.startPose = pose; }
