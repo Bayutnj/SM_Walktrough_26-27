@@ -6,6 +6,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D
 import org.firstinspires.ftc.teamcode.Control.Controller
+import org.firstinspires.ftc.teamcode.Control.VoltageCompensation
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -54,6 +55,7 @@ class DriveToPoint {
 
     private val drivePID = Controller.pid(PARAMS.kP, PARAMS.kI, PARAMS.kD)
     private val headingPID = Controller.pid(PARAMS.hP, PARAMS.hI, PARAMS.hD)
+    private val VoltageCompensation = VoltageCompensation()
 
     var leftPower = 0.0; private set
     var rightPower = 0.0; private set
@@ -120,8 +122,8 @@ class DriveToPoint {
     fun setPower(fwd: Double, turn: Double) {
         val l = fwd - turn
         val r = fwd + turn
-        leftPower = l.coerceIn(-PARAMS.maxPower, PARAMS.maxPower)
-        rightPower = r.coerceIn(-PARAMS.maxPower, PARAMS.maxPower)
+        leftPower = VoltageCompensation.calculate(l.coerceIn(-PARAMS.maxPower, PARAMS.maxPower))
+        rightPower = VoltageCompensation.calculate(r.coerceIn(-PARAMS.maxPower, PARAMS.maxPower))
     }
 
     fun stop() {
