@@ -51,10 +51,10 @@ class DriveToPoint {
 
 //            CONSTANTS VARIABLE
             @JvmField
-            var driveTolerance: Double = 1.0 // Inch
+            var driveTolerance: Double = 2.0 // Inch
 
             @JvmField
-            var headingTolerance: Double = Math.toRadians(3.0)
+            var headingTolerance: Double = Math.toRadians(3.0) // 3º
 
             @JvmField
             var maxPower = 1.0
