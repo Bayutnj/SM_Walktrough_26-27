@@ -13,14 +13,14 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
     val hardware = Hardware(hardwareMap)
     val DriveToPoint = DriveToPoint()
 
-    private var currentX: Double = 0.0
-    private var currentY: Double = 0.0;
-    private var currentHeading: Double = 0.0;
-    private var xVel: Double = 0.0
-    private var yVel: Double = 0.0
-    private var headingVel: Double = 0.0
-    val targetPosition: Pose2D = Pose2D(DistanceUnit.INCH, 12.0, 24.0, AngleUnit.RADIANS, 90.0)
-    var currentState = driveState.MANUAL
+    var currentX: Double = 0.0
+    var currentY: Double = 0.0;
+    var currentHeading: Double = 0.0;
+    var xVel: Double = 0.0
+    var yVel: Double = 0.0
+    var headingVel: Double = 0.0
+    val targetPosition: Pose2D = Pose2D(DistanceUnit.INCH, 12.0, 24.0, AngleUnit.DEGREES, 90.0)
+    var currentState = driveState.MANUAL; private set
 
     fun update() {
 
@@ -54,7 +54,6 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
         currentX = hardware.pinpoint.getPosX(DistanceUnit.INCH)
         currentY = hardware.pinpoint.getPosY(DistanceUnit.INCH)
         currentHeading = hardware.pinpoint.getHeading(AngleUnit.RADIANS)
-
         xVel = hardware.pinpoint.getVelX(DistanceUnit.INCH)
         yVel = hardware.pinpoint.getVelY(DistanceUnit.INCH)
         headingVel = hardware.pinpoint.getHeadingVelocity(UnnormalizedAngleUnit.RADIANS)

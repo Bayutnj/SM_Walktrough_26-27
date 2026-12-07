@@ -1,0 +1,43 @@
+package org.firstinspires.ftc.teamcode.OpModes;
+
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.Modules.Drive.Drive;
+import org.firstinspires.ftc.teamcode.Modules.Hardware;
+
+@TeleOp(name = "Drive DTP Test", group = "Test")
+public class DriveTest extends OpMode {
+    private Drive drive;
+
+    @Override
+    public void init() {
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
+        drive = new Drive(hardwareMap, gamepad1);
+        drive.getHardware().setPose(Hardware.startPose);
+
+        telemetry.addLine("INITIALIZE");
+        telemetry.update();
+    }
+
+    @Override
+    public void loop() {
+        drive.update();
+
+        telemetry.addData("MODE", drive.getCurrentState());
+        telemetry.addData("DTP MODE", drive.getDriveToPoint().getDrivePhase());
+        telemetry.addData("X | (INCH)", drive.getCurrentX());
+        telemetry.addData("Y | (INCH)", drive.getCurrentY());
+        telemetry.addData("H | (DEGREE)", Math.toDegrees(drive.getCurrentHeading()));
+        telemetry.addData("X | (VEL)", drive.getXVel());
+        telemetry.addData("Y | (VEL)", drive.getYVel());
+        telemetry.addData("H | (VEL)", drive.getHeadingVel());
+        telemetry.addData("DTP LEFT | (POWER)", drive.getDriveToPoint().getLeftPower());
+        telemetry.addData("DTP RIGHT | (POWER)", drive.getDriveToPoint().getRightPower());
+        telemetry.addData("MOVEMENT LEFT | (POWER)", drive.getHardware().leftMotor.getPower());
+        telemetry.addData("MOVEMENT RIGHT | (POWER)", drive.getHardware().rightMotor.getPower());
+        telemetry.update();
+    }
+}

@@ -15,12 +15,11 @@ import kotlin.math.hypot
 @Config
 class DriveToPoint {
     enum class DriveState { AT_TARGET, ON_THE_WAY, IDLE }
-
     class PARAMS {
         companion object {
             //            X & Y PID
             @JvmField
-            var kP: Double = 0.0
+            var kP: Double = 0.05
 
             @JvmField
             var kI: Double = 0.0
@@ -30,7 +29,7 @@ class DriveToPoint {
 
             //            H PID
             @JvmField
-            var hP: Double = 0.0
+            var hP: Double = 0.05
 
             @JvmField
             var hI: Double = 0.0

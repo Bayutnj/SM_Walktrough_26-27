@@ -20,7 +20,7 @@ public class Hardware {
     public static boolean useVoltageCompensate = true;
     public static VoltageSensor voltageSensor;
 
-    private Pose2D startPose = new Pose2D(DistanceUnit.INCH, 0,0 , AngleUnit.RADIANS, 0);
+    public static Pose2D startPose = new Pose2D(DistanceUnit.INCH, 0,0 , AngleUnit.RADIANS, 0);
 
     public Hardware(HardwareMap map) {
         this.map = map;
@@ -39,8 +39,6 @@ public class Hardware {
         pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.REVERSED);
         pinpoint.setOffsets(0,0, DistanceUnit.MM);
         pinpoint.resetPosAndIMU();
-        pinpoint.setPosition(startPose);
-
 //        underShooter = this.map.get(DcMotorEx.class, "undShot");
 //        underShooter.setDirection(DcMotorSimple.Direction.FORWARD);
 //        underShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -50,5 +48,5 @@ public class Hardware {
         voltageSensor = map.voltageSensor.iterator().next();
     }
 
-    public void setPose(Pose2D pose) { this.startPose = pose; }
+    public void setPose(Pose2D pose) { pinpoint.setPosition(pose); }
 }
