@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Modules.Drive
 
+import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D
@@ -12,7 +13,6 @@ import kotlin.time.Duration.Companion.seconds
 
 class DriveToPoint {
     enum class DriveState { AT_TARGET, ON_THE_WAY, IDLE }
-    enum class Direction { X, Y, H }
 
     class PARAMS {
         companion object {
@@ -70,9 +70,14 @@ class DriveToPoint {
     private var arrived = false
     private var holding = false
     var drivePhase = DriveState.IDLE; private set
-    var robotDirection = Direction.X; private set// X = forward, Y = strafe, H = heading
+    private val loopTimer = ElapsedTime()
+    private val holdTimer = ElapsedTime()
+
 
     fun DriveToPoint(currentPosition: Pose2D, targetPosition: Pose2D, holdTime: Double): Boolean {
+        val dt = loopTimer.seconds().coerceIn(0.001, 0.1)
+        loopTimer.reset()
+
         drivePID.setGains(PARAMS.kP, PARAMS.kI, PARAMS.kD) // Update DPID
         headingPID.setGains(PARAMS.hP, PARAMS.hI, PARAMS.hD) // Update HPID
 
@@ -96,18 +101,29 @@ class DriveToPoint {
         if (!arrived) {
             val derror = wrap(atan2(dY,dX) - h) // wrap the angle of (dy-dx)-h to get robot face dir
             fwdcmd = drivePID.calculate(dist, derror)
-            turncmd = headingPID.calculate(derror, 0.0) // No Rotation because no setpoint
+            turncmd = headingPID.calculate(derror, 0.0) // heading Correction driveerror
             holding = false
             drivePhase = DriveState.ON_THE_WAY
         } else {
             val herror = wrap(hT - h)
-
+            turncmd = headingPID.calculate(herror, 0.0)
             if (abs(herror) < PARAMS.headingTolerance) {
-
+                if (!holding) holding = true; holdTimer.reset()
+                drivePhase = DriveState.AT_TARGET // finish
+                setPower(0.0, 0.0) // Stop
+                return holdTimer.seconds() >= holdTime
             }
-        }
 
-        return true
+            holding = false
+            drivePhase = DriveState.ON_THE_WAY
+        }
+        fwd = if (abs(fwdcmd) > abs(fwd))
+            fwd + (fwdcmd - fwd).coerceIn(-PARAMS.accel * dt, PARAMS.accel * dt)
+        else fwdcmd
+
+        setPower(fwd, turncmd)
+
+        return false
     }
 
     fun setPower(fwd: Double, turn: Double) {

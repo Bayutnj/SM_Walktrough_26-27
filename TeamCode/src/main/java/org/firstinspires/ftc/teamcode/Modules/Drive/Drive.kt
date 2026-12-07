@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.Modules.Hardware
 class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
     enum class driveState { MANUAL, DTP }
     val hardware = Hardware(hardwareMap)
+    val DriveToPoint = DriveToPoint()
 
     private var currentX: Double = 0.0
     private var currentY: Double = 0.0;
