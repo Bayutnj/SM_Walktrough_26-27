@@ -54,7 +54,7 @@ class DriveToPoint {
 
     private val drivePID = Controller.pid(PARAMS.kP, PARAMS.kI, PARAMS.kD)
     private val headingPID = Controller.pid(PARAMS.hP, PARAMS.hI, PARAMS.hD)
-    private val VoltageCompensation = VoltageCompensation()
+    val VoltageCompensation = VoltageCompensation()
 
     var leftPower = 0.0; private set
     var rightPower = 0.0; private set
