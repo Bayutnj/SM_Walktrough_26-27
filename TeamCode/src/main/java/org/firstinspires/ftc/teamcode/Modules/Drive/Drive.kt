@@ -29,6 +29,8 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
            DriveToPoint.DriveToPoint(hardware.pinpoint.position, targetPosition, 2.0)
            hardware.leftMotor.power = DriveToPoint.leftPower
            hardware.rightMotor.power = DriveToPoint.rightPower
+
+           if (gamepad.dpad_down) {  DriveToPoint.stop()  }
        } else {
            if (currentState.equals(driveState.DTP)) DriveToPoint.stop()
            currentState = driveState.MANUAL
