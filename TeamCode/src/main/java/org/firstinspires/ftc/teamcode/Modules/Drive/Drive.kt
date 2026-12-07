@@ -23,6 +23,7 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
     var currentState = driveState.MANUAL; private set
 
     fun update() {
+        updateOdo()
 
        if (gamepad.dpad_up) {
            currentState = driveState.DTP
@@ -36,8 +37,6 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
            currentState = driveState.MANUAL
            movement()
        }
-
-        updateOdo()
     }
 
     fun movement() {
