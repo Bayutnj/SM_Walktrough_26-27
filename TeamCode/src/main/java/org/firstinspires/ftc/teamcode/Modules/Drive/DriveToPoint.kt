@@ -64,7 +64,8 @@ class DriveToPoint {
     var drivePhase = DriveState.IDLE; private set
     private val loopTimer = ElapsedTime()
     private val holdTimer = ElapsedTime()
-
+    var derror: Double = 0.0
+    var herror: Double = 0.0
 
     fun DriveToPoint(currentPosition: Pose2D, targetPosition: Pose2D, holdTime: Double): Boolean {
         val dt = loopTimer.seconds().coerceIn(0.001, 0.1)
@@ -91,13 +92,13 @@ class DriveToPoint {
         var fwdcmd = 0.0
         var turncmd: Double
         if (!arrived) {
-            val derror = wrap(atan2(dY,dX) - h) // wrap the angle of (dy-dx)-h to get robot face dir
+            derror = wrap(atan2(dY,dX) - h) // wrap the angle of (dy-dx)-h to get robot face dir
             fwdcmd = drivePID.calculate(dist, derror)
             turncmd = headingPID.calculate(derror, 0.0) // heading Correction driveerror
             holding = false
             drivePhase = DriveState.ON_THE_WAY
         } else {
-            val herror = wrap(hT - h)
+            herror = wrap(hT - h)
             turncmd = headingPID.calculate(herror, 0.0)
             if (abs(herror) < PARAMS.headingTolerance) {
                 if (!holding) holding = true; holdTimer.reset()

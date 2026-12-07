@@ -18,7 +18,7 @@ public class DriveTest extends OpMode {
         drive = new Drive(hardwareMap, gamepad1);
         drive.getHardware().setPose(Hardware.startPose);
 
-        telemetry.addLine("INITIALIZE");
+        telemetry.addLine("INITIALIZE | DPAD-UP = DPD | DPAD-DOWN = STOP DPD");
         telemetry.update();
     }
 
@@ -28,12 +28,14 @@ public class DriveTest extends OpMode {
 
         telemetry.addData("MODE", drive.getCurrentState());
         telemetry.addData("DTP MODE", drive.getDriveToPoint().getDrivePhase());
-        telemetry.addData("X | (INCH)", drive.getCurrentX());
-        telemetry.addData("Y | (INCH)", drive.getCurrentY());
-        telemetry.addData("H | (DEGREE)", Math.toDegrees(drive.getCurrentHeading()));
-        telemetry.addData("X | (VEL)", drive.getXVel());
-        telemetry.addData("Y | (VEL)", drive.getYVel());
-        telemetry.addData("H | (VEL)", drive.getHeadingVel());
+        telemetry.addData("ERROR X & Y DTP", drive.getDriveToPoint().getDerror());
+        telemetry.addData("ERROR H DTP", drive.getDriveToPoint().getHerror());
+        telemetry.addData("CURR X | (INCH)", drive.getCurrentX());
+        telemetry.addData("CURR Y | (INCH)", drive.getCurrentY());
+        telemetry.addData("CURR H | (DEGREE)", Math.toDegrees(drive.getCurrentHeading()));
+        telemetry.addData("CURR X | (VEL)", drive.getXVel());
+        telemetry.addData("CURR Y | (VEL)", drive.getYVel());
+        telemetry.addData("CURR H | (VEL)", drive.getHeadingVel());
         telemetry.addData("DTP LEFT | (POWER)", drive.getDriveToPoint().getLeftPower());
         telemetry.addData("DTP RIGHT | (POWER)", drive.getDriveToPoint().getRightPower());
         telemetry.addData("MOVEMENT LEFT | (POWER)", drive.getHardware().leftMotor.getPower());
