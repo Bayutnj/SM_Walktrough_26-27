@@ -41,11 +41,11 @@ public class Hardware {
         pinpoint.resetPosAndIMU();
         pinpoint.setPosition(startPose);
 
-        underShooter = this.map.get(DcMotorEx.class, "undShot");
-        underShooter.setDirection(DcMotorSimple.Direction.FORWARD);
-        underShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        underShooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        underShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//        underShooter = this.map.get(DcMotorEx.class, "undShot");
+//        underShooter.setDirection(DcMotorSimple.Direction.FORWARD);
+//        underShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        underShooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+//        underShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         voltageSensor = map.voltageSensor.iterator().next();
     }

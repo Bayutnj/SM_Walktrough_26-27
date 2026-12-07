@@ -23,7 +23,6 @@ android {
     packagingOptions {
         jniLibs.useLegacyPackaging true
     }
-
     // macOS on external/network volumes creates "._*" Apple Double files.
     // Ignore them during compilation so they don't trigger duplicate-class errors.
     sourceSets {

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Modules.Drive
 
+import com.acmerobotics.dashboard.config.Config
 import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
@@ -9,8 +10,8 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
-import kotlin.time.Duration.Companion.seconds
 
+@Config
 class DriveToPoint {
     enum class DriveState { AT_TARGET, ON_THE_WAY, IDLE }
 
@@ -35,16 +36,6 @@ class DriveToPoint {
 
             @JvmField
             var hD: Double = 0.0
-
-            //            Static Fraction
-            @JvmField
-            var kV: Double = 0.0
-
-            @JvmField
-            var kA: Double = 0.0
-
-            @JvmField
-            var kS: Double = 0.0
 
             @JvmField
             var accel: Double = 0.005
