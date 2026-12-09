@@ -69,7 +69,7 @@ class Drive(val hardware: Hardware, val gamepad: Gamepad) {
 
     fun drawFieldOverlay() {
         val packet = TelemetryPacket()
-        val field = packet.fieldOverlay
+        val field = packet.fieldOverlay()
         val pose = hardware.pinpoint.getPosition()
 
         field.setStrokeWidth(3)
@@ -81,7 +81,7 @@ class Drive(val hardware: Hardware, val gamepad: Gamepad) {
 
         val headingRad = pose.getHeading(AngleUnit.RADIANS)
         val arrowLen = 6.0
-        field.drawLine(
+        field.strokeLine(
             pose.getX(DistanceUnit.INCH),
             pose.getY(DistanceUnit.INCH),
             pose.getX(DistanceUnit.INCH) + arrowLen * Math.cos(headingRad),
