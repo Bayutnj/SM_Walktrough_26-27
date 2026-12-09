@@ -7,6 +7,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit
 import org.firstinspires.ftc.teamcode.Modules.Hardware
+import com.acmerobotics.dashboard.FtcDashboard
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket
 import kotlin.math.atan2
 import kotlin.math.abs
 
@@ -27,6 +29,7 @@ class Drive(val hardware: Hardware, val gamepad: Gamepad) {
 
     fun update() {
         updateOdo()
+        drawFieldOverlay()
 
        if (gamepad.dpad_up) {
            currentState = driveState.DTP
@@ -62,6 +65,37 @@ class Drive(val hardware: Hardware, val gamepad: Gamepad) {
         xVel = hardware.pinpoint.getVelX(DistanceUnit.INCH)
         yVel = hardware.pinpoint.getVelY(DistanceUnit.INCH)
         headingVel = hardware.pinpoint.getHeadingVelocity(UnnormalizedAngleUnit.RADIANS)
+    }
+
+    fun drawFieldOverlay() {
+        val packet = TelemetryPacket()
+        val field = packet.fieldOverlay
+        val pose = hardware.pinpoint.getPosition()
+
+        field.setStrokeWidth(3)
+        field.fillCircle(
+            pose.getX(DistanceUnit.INCH),
+            pose.getY(DistanceUnit.INCH),
+            3.0
+        )
+
+        val headingRad = pose.getHeading(AngleUnit.RADIANS)
+        val arrowLen = 6.0
+        field.drawLine(
+            pose.getX(DistanceUnit.INCH),
+            pose.getY(DistanceUnit.INCH),
+            pose.getX(DistanceUnit.INCH) + arrowLen * Math.cos(headingRad),
+            pose.getY(DistanceUnit.INCH) + arrowLen * Math.sin(headingRad)
+        )
+
+        field.setStrokeWidth(1)
+        field.strokeCircle(
+            targetPosition.getX(DistanceUnit.INCH),
+            targetPosition.getY(DistanceUnit.INCH),
+            4.0
+        )
+
+        FtcDashboard.getInstance().sendTelemetryPacket(packet)
     }
 
     fun faceTarget(target: Pose2D): Boolean {
