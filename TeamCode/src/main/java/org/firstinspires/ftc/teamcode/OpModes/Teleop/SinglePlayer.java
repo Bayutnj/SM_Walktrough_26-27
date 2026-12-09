@@ -1,0 +1,23 @@
+package org.firstinspires.ftc.teamcode.OpModes.Teleop;
+
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.Util.Alliance;
+
+@TeleOp(name = "Single", group = "SCRIM")
+public class SinglePlayer extends MainTeleop{
+
+    @Override
+    public void onStart() {
+        super.onStart();
+    }
+
+    @Override
+    public void setAlliance(Alliance a) {}
+    @Override
+    public void onUpdate() {
+        sigma.Fact();
+
+        if (gamepad1.left_bumper) { sigma.intake.macros(); }
+    }
+}

@@ -56,8 +56,9 @@ public class Controller {
         return clamp(kV * setpoint + kS * Math.signum(error) + kA * accel);
     }
 
-    public boolean calculate(double tolerance) {
+    public boolean atTarget(double error, double tolerance) {
         if (mode != Mode.BANGBANG) throw new IllegalStateException("Use bangBang()");
+        prevError = error;
         return Math.abs(prevError) <= tolerance;
     }
 

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OpModes;
+package org.firstinspires.ftc.teamcode.OpModes.Testing;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -11,26 +11,26 @@ import org.firstinspires.ftc.teamcode.Modules.Hardware;
 @TeleOp(name = "Drive DTP Test", group = "Test")
 public class DriveTest extends OpMode {
     private Drive drive;
+    private Hardware hardware;
 
     @Override
     public void init() {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-        drive = new Drive(hardwareMap, gamepad1);
+        hardware = new Hardware(hardwareMap);
+        drive = new Drive(hardware, gamepad1);
 
         telemetry.addLine("INITIALIZE | DPAD-UP = DPD");
         telemetry.update();
     }
 
     @Override
-    public void init_loop() {
-        drive.getHardware().setPose(Hardware.startPose);
-
-    }
+    public void start() { drive.getHardware().setPose(Hardware.startPose); }
 
     @Override
     public void loop() {
         drive.update();
 
+        telemetry.addData("START POSE", drive.getHardware().pinpoint.getPosition());
         telemetry.addData("MODE", drive.getCurrentState());
         telemetry.addData("DTP MODE", drive.getDriveToPoint().getDrivePhase());
         telemetry.addData("ERROR X & Y DTP", drive.getDriveToPoint().getDerror());

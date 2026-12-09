@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OpModes.Autos;
+package org.firstinspires.ftc.teamcode.OpModes.Testing;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -18,7 +18,8 @@ public class TestAutos extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-        Drive drive = new Drive(hardwareMap, null);
+        Hardware hardware = new Hardware(hardwareMap);
+        Drive drive = new Drive(hardware, gamepad1);
 
         waitForStart();
         drive.getHardware().setPose(Hardware.startPose);

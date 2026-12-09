@@ -13,46 +13,48 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.sign
 
 @Config
+class PARAMS {
+    companion object {
+        //            X & Y PID
+        @JvmField
+        var kP: Double = .035
+
+        @JvmField
+        var kI: Double = 0.0
+
+        @JvmField
+        var kD: Double = 0.000005
+
+        //            H PID
+        @JvmField
+        var hP: Double = 0.25
+
+        @JvmField
+        var hI: Double = 0.0
+
+        @JvmField
+        var hD: Double = 0.0
+
+        @JvmField
+        var accel: Double = 0.8
+
+        //            CONSTANTS VARIABLE
+        @JvmField
+        var driveTolerance: Double = 2.0 // Inch
+
+        @JvmField
+        var headingTolerance: Double = Math.toRadians(3.0) // 3º
+
+        @JvmField
+        var maxPower = 1.0
+    }
+}
 class DriveToPoint {
     enum class DriveState { AT_TARGET, ON_THE_WAY, IDLE }
-    class PARAMS {
-        companion object {
-            //            X & Y PID
-            @JvmField
-            var kP: Double = 0.05
 
-            @JvmField
-            var kI: Double = 0.0
-
-            @JvmField
-            var kD: Double = 0.0
-
-            //            H PID
-            @JvmField
-            var hP: Double = 0.05
-
-            @JvmField
-            var hI: Double = 0.0
-
-            @JvmField
-            var hD: Double = 0.0
-
-            @JvmField
-            var accel: Double = 0.005
-
-//            CONSTANTS VARIABLE
-            @JvmField
-            var driveTolerance: Double = 2.0 // Inch
-
-            @JvmField
-            var headingTolerance: Double = Math.toRadians(3.0) // 3º
-
-            @JvmField
-            var maxPower = 1.0
-        }
-    }
 
     private val drivePID = Controller.pid(PARAMS.kP, PARAMS.kI, PARAMS.kD)
     private val headingPID = Controller.pid(PARAMS.hP, PARAMS.hI, PARAMS.hD)
@@ -94,16 +96,25 @@ class DriveToPoint {
         var fwdcmd = 0.0
         var turncmd: Double
         if (!arrived) {
-            derror = wrap(atan2(dY,dX) - h) // wrap the angle of (dy-dx)-h to get robot face dir
-            fwdcmd = drivePID.calculate(dist, 0.0) * max(0.0, cos(derror))  // maju makin pelan kalau dekat, & gak maju kalau belum menghadap target
-            turncmd = headingPID.calculate(derror, 0.0) // heading Correction driveerror
+            val angleToTarget = atan2(dY, dX)
+            derror = wrap(angleToTarget - h)
+
+            var dir = 1.0
+            if (abs(derror) > PI / 2) {
+                dir = -1.0
+                derror = wrap(derror - PI * sign(derror))
+            }
+
+            fwdcmd = dir * drivePID.calculate(dist, 0.0) * cos(derror)
+            turncmd = headingPID.calculate(derror, 0.0)
             holding = false
             drivePhase = DriveState.ON_THE_WAY
         } else {
             herror = wrap(hT - h)
             turncmd = headingPID.calculate(herror, 0.0)
             if (abs(herror) < PARAMS.headingTolerance) {
-                if (!holding) holding = true; holdTimer.reset()
+                if (!holding){ holding = true
+                    holdTimer.reset()}
                 drivePhase = DriveState.AT_TARGET // finish
                 setPower(0.0, 0.0) // Stop
                 return holdTimer.seconds() >= holdTime
@@ -122,8 +133,8 @@ class DriveToPoint {
     }
 
     fun setPower(fwd: Double, turn: Double) {
-        val l = fwd - turn
-        val r = fwd + turn
+        val l = fwd + turn
+        val r = fwd - turn
         leftPower = VoltageCompensation.calculate(l.coerceIn(-PARAMS.maxPower, PARAMS.maxPower))
         rightPower = VoltageCompensation.calculate(r.coerceIn(-PARAMS.maxPower, PARAMS.maxPower))
     }

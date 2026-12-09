@@ -7,10 +7,11 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit
 import org.firstinspires.ftc.teamcode.Modules.Hardware
+import kotlin.math.atan2
+import kotlin.math.abs
 
-class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
+class Drive(val hardware: Hardware, val gamepad: Gamepad) {
     enum class driveState { MANUAL, DTP }
-    val hardware = Hardware(hardwareMap)
     val DriveToPoint = DriveToPoint()
 
     var currentX: Double = 0.0
@@ -19,20 +20,26 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
     var xVel: Double = 0.0
     var yVel: Double = 0.0
     var headingVel: Double = 0.0
-    val targetPosition: Pose2D = Pose2D(DistanceUnit.INCH, 12.0, 24.0, AngleUnit.DEGREES, 90.0)
+    var targetPosition: Pose2D = Pose2D(DistanceUnit.INCH, 0.0, 0.0, AngleUnit.RADIANS, Math.toRadians(90.0))
     var currentState = driveState.MANUAL; private set
+
+    private val faceTurnGain = 0.04
 
     fun update() {
         updateOdo()
 
        if (gamepad.dpad_up) {
            currentState = driveState.DTP
-           DriveToPoint.DriveToPoint(getPosition(), targetPosition, 2.0)
-           hardware.leftMotor.power = DriveToPoint.leftPower
-           hardware.rightMotor.power = DriveToPoint.rightPower
-
+           val done = DriveToPoint.DriveToPoint(getPosition(), targetPosition, 0.0)
+           if (done) {
+               DriveToPoint.stop()
+               currentState = driveState.MANUAL
+           } else {
+               hardware.leftMotor.power = DriveToPoint.leftPower
+               hardware.rightMotor.power = DriveToPoint.rightPower
+           }
        } else {
-           if (currentState.equals(driveState.DTP)) DriveToPoint.stop()
+           if (currentState == driveState.DTP) DriveToPoint.stop()
            currentState = driveState.MANUAL
            movement()
        }
@@ -55,6 +62,18 @@ class Drive(hardwareMap: HardwareMap, val gamepad: Gamepad) {
         xVel = hardware.pinpoint.getVelX(DistanceUnit.INCH)
         yVel = hardware.pinpoint.getVelY(DistanceUnit.INCH)
         headingVel = hardware.pinpoint.getHeadingVelocity(UnnormalizedAngleUnit.RADIANS)
+    }
+
+    fun faceTarget(target: Pose2D): Boolean {
+        val dx = target.getX(DistanceUnit.INCH) - currentX
+        val dy = target.getY(DistanceUnit.INCH) - currentY
+        val angleToTarget = DriveToPoint.wrap(atan2(dy, dx) - currentHeading)
+
+        val turnPower = (angleToTarget * faceTurnGain).coerceIn(-1.0, 1.0)
+        hardware.leftMotor.power = turnPower
+        hardware.rightMotor.power = -turnPower
+
+        return abs(angleToTarget) < PARAMS.headingTolerance
     }
 
     fun getPosition() = Pose2D(DistanceUnit.INCH, currentX, currentY, AngleUnit.RADIANS, currentHeading)
