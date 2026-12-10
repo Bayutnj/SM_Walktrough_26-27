@@ -8,16 +8,18 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Modules.Drive.Drive;
 import org.firstinspires.ftc.teamcode.Modules.Hardware;
 import org.firstinspires.ftc.teamcode.Modules.Intake.Intake;
+import org.firstinspires.ftc.teamcode.Modules.Shooter.underShooter;
 
 public class Sigmantum {
     public Sigmantum(HardwareMap map, Gamepad gamepad) {
         Hardware hardware = new Hardware(map);
         drive = new Drive(hardware, gamepad);
         intake = new Intake(hardware);
-
+        shooter = new underShooter(hardware, gamepad);
     }
     public Drive drive;
     public Intake intake;
+    public underShooter shooter;
 
     public void Fact() {
         drive.update();

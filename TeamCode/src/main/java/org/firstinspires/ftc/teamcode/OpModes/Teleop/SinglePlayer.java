@@ -7,6 +7,9 @@ import org.firstinspires.ftc.teamcode.Util.Alliance;
 @TeleOp(name = "Single", group = "SCRIM")
 public class SinglePlayer extends MainTeleop{
 
+    private boolean shooterOn = false;
+    private boolean prevY = false;
+
     @Override
     public void onStart() {
         super.onStart();
@@ -19,5 +22,9 @@ public class SinglePlayer extends MainTeleop{
         sigma.Fact();
 
         if (gamepad1.left_bumper) { sigma.intake.macros(); }
+
+        if (gamepad1.y && !prevY) { shooterOn = !shooterOn; }
+        prevY = gamepad1.y;
+        if (shooterOn) { sigma.shooter.shot(); } else { sigma.shooter.stop(); }
     }
 }
