@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Util.Alliance;
 
-@TeleOp(name = "Single", group = "SCRIM")
+@TeleOp(name = "Single Player | Farming Aura🤑", group = "Matches")
 public class SinglePlayer extends MainTeleop{
 
     private boolean shooterOn = false;

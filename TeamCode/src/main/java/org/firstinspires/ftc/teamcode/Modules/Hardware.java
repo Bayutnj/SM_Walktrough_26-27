@@ -18,6 +18,7 @@ public class Hardware {
     public GoBildaPinpointDriver pinpoint;
     public DcMotorEx underShooter;
     public DcMotorEx intake;
+    
     public static boolean useVoltageCompensate = true;
     public static VoltageSensor voltageSensor;
 
